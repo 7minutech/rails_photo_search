@@ -1,0 +1,16 @@
+<% if params[:keyword] %>
+  <h2>Pictures of <%= "#{params[:keyword]}"%></h2>
+<% else %>
+  <h2>Search for images</h2>
+<% end %>
+<%= form_with url: "/" , method: :get do |form| %>
+  <%= form.label :keyword, "Search for:" %>
+  <%= form.search_field :keyword %>
+  <%= form.submit "Search" %>
+<% end %>
+<% if @photos %>
+  <% @photos.each do |photo|%>
+    <img src="<%= photo.urls.small %>" alt="">
+  <% end %>
+<% end %>
+
